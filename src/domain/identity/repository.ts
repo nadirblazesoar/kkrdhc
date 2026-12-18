@@ -1,0 +1,19 @@
+// 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+import type { LoginFlow } from './login-flow';
+import type { ThndrSession } from './thndr-session';
+
+/** Persists the authenticated session aggregate. */
+export interface SessionRepository {
+  load(): Promise<ThndrSession | null>;
+  save(session: ThndrSession): Promise<void>;
+  clear(): Promise<void>;
+}
+
+/**
+ * Persists the interactive login state machine so that multi-step logins survive process boundaries
+ * (each CLI invocation is a new process; the MCP server may restart between steps).
+ */
+export interface LoginFlowRepository {
+  load(): Promise<LoginFlow>;
+  save(flow: LoginFlow): Promise<void>;
+}

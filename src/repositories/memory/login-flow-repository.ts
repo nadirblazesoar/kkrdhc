@@ -1,0 +1,21 @@
+// 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+import { LoginFlow } from '../../domain/identity/login-flow';
+import type { LoginFlowRepository } from '../../domain/identity/repository';
+
+/** Process-local login flow store (tests, embedding). */
+export class InMemoryLoginFlowRepository implements LoginFlowRepository {
+  private flow: LoginFlow = LoginFlow.idle();
+
+  /** Synchronous view of the stored flow (handy for tests and diagnostics). */
+  get current(): LoginFlow {
+    return this.flow;
+  }
+
+  async load(): Promise<LoginFlow> {
+    return this.flow;
+  }
+
+  async save(flow: LoginFlow): Promise<void> {
+    this.flow = flow;
+  }
+}
